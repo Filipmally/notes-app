@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1.7
 
 # ---------- stage 1: build dependencies (has pip, wheels, shell) ----------
-# Python 3.11 on Debian 12 = exactly the interpreter shipped in the distroless runtime image.
-FROM python:3.11-slim-bookworm AS builder
+# Python 3.13 on Debian 13 = exactly the interpreter shipped in the distroless runtime image.
+FROM python:3.13-slim-trixie AS builder
 WORKDIR /build
 COPY requirements.txt .
 # BuildKit cache mount: pip's download cache survives between builds (fast rebuilds).
@@ -12,7 +12,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     pip install --only-binary=:all: --target /deps -r requirements.txt
 
 # ---------- stage 2: runtime (no shell, no package manager, non-root) ----------
-FROM gcr.io/distroless/python3-debian12:nonroot AS runtime
+FROM gcr.io/distroless/python3-debian13:nonroot AS runtime
 LABEL org.opencontainers.image.title="notes-app" \
       org.opencontainers.image.description="Notes - Flask app (gunicorn) for the DevOps containerization project" \
       org.opencontainers.image.source="https://github.com/devops-fri-YY/sk-XY-app"

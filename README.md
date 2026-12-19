@@ -10,7 +10,7 @@ Small multi-user notes web app (register/login, per-user notes, admin page, Redi
 | | |
 |---|---|
 | Registry | `ghcr.io/devops-fri-yy/sk-xy-app` (GitHub Container Registry, private) |
-| Build | multi-stage `Dockerfile`: `python:3.11-slim-bookworm` (builder) -> `gcr.io/distroless/python3-debian12:nonroot` (runtime) |
+| Build | multi-stage `Dockerfile`: `python:3.13-slim-trixie` (builder) -> `gcr.io/distroless/python3-debian13:nonroot` (runtime) |
 | Runtime image | no shell, no package manager, non-root user, ~60 MB |
 | Platforms | `linux/amd64`, `linux/arm64` |
 
