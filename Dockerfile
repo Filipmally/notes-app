@@ -7,6 +7,7 @@ WORKDIR /build
 COPY requirements.txt .
 # BuildKit cache mount: pip's download cache survives between builds (fast rebuilds).
 # --only-binary: never compile anything -> no compiler needed, reproducible result.
+# hadolint ignore=DL3042
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install --only-binary=:all: --target /deps -r requirements.txt
 
